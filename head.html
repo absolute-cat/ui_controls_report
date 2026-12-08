@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Controls Report</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1f2430;--muted:#5b6475;--accent:#3b5bdb;--border:#d9dde7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171f;--card:#1d212c;--text:#e8eaf0;--muted:#9aa3b5;--accent:#7c96ff;--border:#323848}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+h1{margin-bottom:4px}
+.lead{color:var(--muted);margin-top:0}
+section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:18px 0}
+h2{margin-top:0;font-size:1.25rem}
+ul{margin:8px 0 14px;padding-left:20px;color:var(--muted)}
+.demo{border-top:1px dashed var(--border);padding-top:14px;display:grid;gap:12px}
+fieldset{border:1px solid var(--border);border-radius:8px;margin:0}
+label{margin-right:12px}
+input[type=text],textarea,select{padding:7px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font:inherit}
+textarea{width:100%;min-height:60px}
+button{padding:8px 16px;border:0;border-radius:6px;cursor:pointer;font:inherit;color:#fff;background:var(--accent)}
+button.secondary{background:var(--muted)}
+button.danger{background:#d6336c}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--border)}
+.tab{background:none;color:var(--muted);border-radius:6px 6px 0 0}
+.tab.active{color:var(--accent);border-bottom:2px solid var(--accent);margin-bottom:-2px;font-weight:600}
+.panel{display:none;padding:12px 4px}
+.panel.active{display:block}
+.req{color:#d6336c}
+.ok{color:#2b8a3e;font-weight:600}
+a{color:var(--accent)}
+.tip{position:relative;display:inline-block;border-bottom:1px dotted var(--accent);cursor:help}
+.tip .tt{visibility:hidden;opacity:0;position:absolute;bottom:130%;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:6px 10px;border-radius:6px;font-size:.85rem;white-space:nowrap;transition:opacity .15s}
+.tip:hover .tt,.tip:focus .tt{visibility:visible;opacity:1}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+th{cursor:pointer;background:var(--bg);user-select:none}
+.out{color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>UI Controls: опис та приклади</h1>
+<p class="lead">Лабораторна робота №1. Кожен елемент інтерфейсу має пояснення призначення та робочий приклад.</p>
+
+<section>
+<h2>1. Radiobutton (перемикач)</h2>
+<p>Дозволяє обрати <b>лише один</b> варіант із групи.</p>
+<ul><li>Для взаємовиключних виборів (спосіб оплати, стать).</li><li>Радіокнопки одного набору мають однаковий атрибут <code>name</code>.</li></ul>
+<div class="demo">
+<fieldset><legend>Спосіб оплати</legend>
+<label><input type="radio" name="pay" value="Картка" checked> Картка</label>
+<label><input type="radio" name="pay" value="Готівка"> Готівка</label>
+<label><input type="radio" name="pay" value="PayPal"> PayPal</label></fieldset>
+<div class="out" id="radioOut">Обрано: Картка</div>
+</div>
+</section>
+
+<section>
+<h2>2. Checkbox (прапорець)</h2>
+<p>Дозволяє обрати <b>жодного, один або кілька</b> варіантів незалежно один від одного.</p>
+<ul><li>Для множинного вибору (інтереси, налаштування).</li><li>Також використовується для вмикання/вимикання опції.</li></ul>
+<div class="demo">
+<fieldset><legend>Інтереси</legend>
+<label><input type="checkbox" class="cb" value="Спорт" checked> Спорт</label>
+<label><input type="checkbox" class="cb" value="Музика"> Музика</label>
+<label><input type="checkbox" class="cb" value="Мистецтво"> Мистецтво</label></fieldset>
+<div class="out" id="cbOut"></div>
+</div>
+</section>
+
+<section>
+<h2>3. Text input (текстове поле)</h2>
+<p>Дозволяє користувачу вводити та редагувати текст.</p>
+<ul><li>Використовується у формах, пошуку, коментарях.</li><li>Може бути однорядковим (<code>input</code>) або багаторядковим (<code>textarea</code>).</li></ul>
+<div class="demo">
+<div><label for="nm">Ім'я:</label><input type="text" id="nm" placeholder="Введіть ім'я"></div>
+<div><label for="cm">Коментар:</label><textarea id="cm" placeholder="Ваш коментар"></textarea></div>
+<div class="out" id="inOut">Ви ввели: </div>
+</div>
+</section>
+
+<section>
+<h2>4. Tabs (вкладки)</h2>
+<p>Організовують контент у окремі подання, які перемикаються клацанням по заголовку.</p>
+<ul><li>Для навігації між пов'язаними розділами (профіль, налаштування).</li><li>Зменшують перевантаженість сторінки.</li></ul>
+<div class="demo">
+<div class="tabs" role="tablist">
+<button class="tab active" data-t="p1">Профіль</button>
+<button class="tab" data-t="p2">Налаштування</button>
+<button class="tab" data-t="p3">Контакти</button></div>
+<div class="panel active" id="p1">Вміст вкладки «Профіль».</div>
+<div class="panel" id="p2">Вміст вкладки «Налаштування».</div>
+<div class="panel" id="p3">Вміст вкладки «Контакти».</div>
+</div>
+</section>
+
+<section>
+<h2>5. Button (кнопка)</h2>
+<p>Запускає дію після натискання.</p>
+<ul><li>Надсилання форми, збереження, видалення.</li><li>Стиль показує важливість дії: основна, другорядна, небезпечна.</li></ul>
+<div class="demo">
+<div><button onclick="msg('Дані надіслано')">Надіслати</button>
+<button class="secondary" onclick="msg('Збережено')">Зберегти</button>
+<button class="danger" onclick="msg('Видалено')">Видалити</button></div>
+<div class="out" id="btnOut">Натисніть кнопку.</div>
+</div>
+</section>
+
+<section>
+<h2>6. Text label (текстова мітка)</h2>
+<p>Статичний текст, що описує інші елементи або повідомляє стан.</p>
+<ul><li>Назви полів, підказки, повідомлення про статус.</li><li>Тег <code>&lt;label for&gt;</code> пов'язує текст із полем: клік по мітці активує поле, що важливо для доступності.</li></ul>
+<div class="demo">
+<div><label for="em">Електронна пошта:</label><input type="text" id="em"> <span class="req">* обов'язкове поле</span></div>
+<div class="ok">Успішно! Дані збережено.</div>
+</div>
+</section>
+
+<section>
+<h2>7. Link (посилання)</h2>
+<p>Переводить користувача на іншу сторінку, розділ або ресурс.</p>
+<ul><li>Зазвичай виділене кольором і підкресленням.</li><li>Може відкриватися в тій самій або новій вкладці (<code>target="_blank"</code>).</li></ul>
+<div class="demo">
+<div><a href="https://www.wikipedia.org" target="_blank" rel="noopener">Wikipedia (нова вкладка)</a> ·
+<a href="https://kpi.ua" target="_blank" rel="noopener">КПІ</a> ·
+<a href="#top-of-page" onclick="window.scrollTo(0,0);return false">Догори (на цій сторінці)</a></div>
+</div>
+</section>
+
+<section>
+<h2>8. Tooltip (підказка)</h2>
+<p>Невелике вікно з додатковою інформацією, що з'являється при наведенні курсору або фокусі.</p>
+<ul><li>Короткі пояснення без перевантаження інтерфейсу.</li><li>Для клавіатурних користувачів підказка з'являється і при фокусі (Tab).</li></ul>
+<div class="demo">
+<div><span class="tip" tabindex="0">Наведіть на мене<span class="tt">Це текст підказки</span></span>
+&nbsp;&nbsp;<span class="tip" tabindex="0">(?) Довідка<span class="tt">Tooltip пояснює призначення елемента</span></span></div>
+</div>
+</section>
+
+<section>
+<h2>9. Dropdown list (випадаючий список)</h2>
+<p>Дозволяє обрати один варіант зі списку, що розгортається.</p>
+<ul><li>Економить місце, коли варіантів багато (країни, фільтри).</li><li>Може підтримувати і множинний вибір (<code>multiple</code>).</li></ul>
+<div class="demo">
+<div><label for="ct">Країна:</label>
+<select id="ct"><option>Україна</option><option>Польща</option><option>Німеччина</option></select></div>
+<div class="out" id="ddOut">Обрано: Україна</div>
+</div>
+</section>
+
+<section>
+<h2>10. Data grid (таблиця даних)</h2>
+<p>Відображає дані у вигляді рядків і стовпців.</p>
+<ul><li>Використовується в адмін-панелях, звітах, облікових системах.</li><li>Підтримує сортування, фільтрацію, пагінацію. У прикладі: клік по заголовку сортує, поле вище фільтрує.</li></ul>
+<div class="demo">
+<input type="text" id="flt" placeholder="Фільтр за текстом...">
+<table id="grid"><thead><tr><th data-c="0">Місто ⇅</th><th data-c="1">Країна ⇅</th><th data-c="2">Населення, млн ⇅</th></tr></thead>
+<tbody>
+<tr><td>Київ</td><td>Україна</td><td>2.9</td></tr>
+<tr><td>Варшава</td><td>Польща</td><td>1.8</td></tr>
+<tr><td>Берлін</td><td>Німеччина</td><td>3.7</td></tr>
+<tr><td>Львів</td><td>Україна</td><td>0.7</td></tr>
+<tr><td>Краків</td><td>Польща</td><td>0.8</td></tr>
+</tbody></table>
+</div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('input[name=pay]').forEach(r=>r.onchange=()=>$('#radioOut').textContent='Обрано: '+r.value);
+const cb=()=>{const v=$$('.cb:checked').map(c=>c.value);$('#cbOut').textContent='Обрано: '+(v.join(', ')||'нічого')};
+$$('.cb').forEach(c=>c.onchange=cb);cb();
+const inp=()=>$('#inOut').textContent='Ви ввели: '+$('#nm').value+' '+$('#cm').value;
+$('#nm').oninput=inp;$('#cm').oninput=inp;
+$$('.tab').forEach(t=>t.onclick=()=>{$$('.tab,.panel').forEach(e=>e.classList.remove('active'));t.classList.add('active');$('#'+t.dataset.t).classList.add('active')});
+function msg(t){$('#btnOut').textContent=t}
+$('#ct').onchange=e=>$('#ddOut').textContent='Обрано: '+e.target.value;
+const body=$('#grid tbody');let dir=1;
+$$('#grid th').forEach(h=>h.onclick=()=>{const c=+h.dataset.c;dir=-dir;
+[...body.rows].sort((a,b)=>{const x=a.cells[c].textContent,y=b.cells[c].textContent;
+return (isNaN(x)?x.localeCompare(y,'uk'):x-y)*dir}).forEach(r=>body.appendChild(r))});
+$('#flt').oninput=e=>[...body.rows].forEach(r=>r.style.display=r.textContent.toLowerCase().includes(e.target.value.toLowerCase())?'':'none');
+</script>
+</body>
+</html>
